@@ -153,6 +153,23 @@ Replace these placeholders with actual screenshots before submission.
 
 ## Reflection on Results
 
+
+I chose the Z-score method. It was a good fit for this activity because it is simple to implement, easy to explain, and works well for showing how far each value is from the mean in terms of standard deviations. It also matched the project requirement nicely since the backend could return the mean, standard deviation, threshold, and anomaly flag directly.
+
+Changing the threshold had a clear effect on how many anomalies were detected. A lower threshold made the detector more sensitive, so more points were marked as anomalies. A higher threshold made it stricter, so only the most extreme values were flagged. In the polluted dataset, this was especially noticeable: at a threshold of 2.0, the value 72 was detected, while 55 was not, because the larger outliers also increased the standard deviation.
+
+If this tool were deployed in a real-world setting like a POS system or sensor network, I would add features such as:
+
+- real-time monitoring and automatic refresh
+- alert notifications by email, SMS, or dashboard warning
+- anomaly history and report export
+user authentication and roles
+- support for multiple detection methods like IQR or MAD
+- filtering by time range, device, or branch
+- database storage for logs and past datasets
+
+The most difficult part was making the front end and backend work together smoothly while keeping the detection interactive. At first, the logic was running only in the browser, but the requirement was to process the data in detect.php. I resolved that by moving the detection request to fetch(), returning structured JSON from PHP, and then updating the D3 chart based on the server response. Another challenge was noticing that Z-score can miss some moderate outliers when extreme values inflate the standard deviation, and I addressed that in the reflection by explaining it as a limitation of the method.
+
 This implementation works well for demonstrating basic anomaly detection in a simple and interactive way. The clean dataset behaved exactly as expected, with no false positives. The polluted dataset also showed that the system can detect obvious extreme values.
 
 At the same time, the results highlight a limitation of the Z-score approach. Because mean and standard deviation are both affected by extreme values, some outliers may become less visible after the data distribution is distorted. For larger or noisier real-world datasets, a more robust method such as IQR or MAD could be a useful improvement.
