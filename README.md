@@ -101,15 +101,15 @@ Replace these placeholders with actual screenshots before submission.
 
 ### Home / Input Screen
 
-![Home / Input Screen](image.png)
+![Home / Input Screen](assets/home.png)
 
 ### Detection Result on Clean Data
 
-![Detection Result on Clean Data](image-1.png)
+![Detection Result on Clean Data](assets/clean.png)
 
 ### Detection Result on Polluted Data
 
-![Detection Result on Polluted Data](image-2.png)
+![Detection Result on Polluted Data](assets/polluted.png)
 
 ## How to Run the App
 
